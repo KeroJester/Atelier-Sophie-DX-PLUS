@@ -1,0 +1,1421 @@
+{
+ "status": "additive runtime test package",
+ "encounter_id": 451,
+ "monsters": {
+  "68": 177
+ },
+ "field_chara_row": 157,
+ "normal_attack_presentations": [
+  {
+   "monster": "MONSTER_DUSK_BOSS_TRUEBOSS_04",
+   "slots": [
+    30,
+    31,
+    32,
+    33
+   ],
+   "source_skill": 361,
+   "name": "Sterilize",
+   "label": "True Boss Normal",
+   "script": "skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_0.ebd",
+   "label_says_normal_attack": true
+  }
+ ],
+ "dropped_unresolved_cues": {
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_0.ebd": [
+   {
+    "track": 1,
+    "command": 6,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 85
+   },
+   {
+    "track": 6,
+    "command": 5,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 9,
+    "command": 8,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 31
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd": [
+   {
+    "track": 26,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 475
+   },
+   {
+    "track": 26,
+    "command": 16,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 475
+   },
+   {
+    "track": 29,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 475
+   },
+   {
+    "track": 29,
+    "command": 16,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 475
+   },
+   {
+    "track": 35,
+    "command": 5,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 475
+   },
+   {
+    "track": 35,
+    "command": 10,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 475
+   },
+   {
+    "track": 35,
+    "command": 14,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 475
+   },
+   {
+    "track": 35,
+    "command": 18,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 475
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd": [
+   {
+    "track": 1,
+    "command": 16,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 46
+   },
+   {
+    "track": 1,
+    "command": 20,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 275
+   },
+   {
+    "track": 16,
+    "command": 3,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 63
+   },
+   {
+    "track": 28,
+    "command": 2,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 87
+   },
+   {
+    "track": 28,
+    "command": 11,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 30,
+    "command": 5,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 32,
+    "command": 5,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 34,
+    "command": 5,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 36,
+    "command": 5,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 38,
+    "command": 5,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 40,
+    "command": 5,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 42,
+    "command": 5,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 43,
+    "command": 4,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 5,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 9,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 10,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 13,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 14,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 17,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 51
+   },
+   {
+    "track": 43,
+    "command": 18,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 19,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 22,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 23,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 26,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 27,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 31,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 32,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 35,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 43,
+    "command": 36,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 115
+   },
+   {
+    "track": 45,
+    "command": 0,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 117
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_6.ebd": [
+   {
+    "track": 4,
+    "command": 0,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 46
+   },
+   {
+    "track": 4,
+    "command": 6,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 4,
+    "command": 7,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 417
+   },
+   {
+    "track": 4,
+    "command": 9,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 119
+   },
+   {
+    "track": 6,
+    "command": 7,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 92
+   },
+   {
+    "track": 6,
+    "command": 8,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 355
+   },
+   {
+    "track": 6,
+    "command": 10,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 46
+   },
+   {
+    "track": 6,
+    "command": 13,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 275
+   },
+   {
+    "track": 10,
+    "command": 4,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 251
+   },
+   {
+    "track": 13,
+    "command": 5,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 93
+   },
+   {
+    "track": 13,
+    "command": 7,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 51
+   },
+   {
+    "track": 13,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 129
+   },
+   {
+    "track": 13,
+    "command": 13,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 343
+   },
+   {
+    "track": 13,
+    "command": 14,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 343
+   },
+   {
+    "track": 13,
+    "command": 18,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 275
+   },
+   {
+    "track": 13,
+    "command": 19,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 275
+   },
+   {
+    "track": 22,
+    "command": 6,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 129
+   },
+   {
+    "track": 22,
+    "command": 7,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 343
+   },
+   {
+    "track": 22,
+    "command": 8,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 343
+   },
+   {
+    "track": 22,
+    "command": 10,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 90
+   },
+   {
+    "track": 22,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 275
+   },
+   {
+    "track": 22,
+    "command": 13,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 275
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd": [
+   {
+    "track": 10,
+    "command": 1,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 63
+   },
+   {
+    "track": 11,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 126
+   },
+   {
+    "track": 11,
+    "command": 6,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 126
+   },
+   {
+    "track": 24,
+    "command": 15,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 91
+   },
+   {
+    "track": 25,
+    "command": 15,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 91
+   },
+   {
+    "track": 26,
+    "command": 15,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 91
+   },
+   {
+    "track": 27,
+    "command": 15,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 91
+   },
+   {
+    "track": 31,
+    "command": 8,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 119
+   },
+   {
+    "track": 41,
+    "command": 12,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 87
+   },
+   {
+    "track": 41,
+    "command": 13,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 41,
+    "command": 14,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 50,
+    "command": 10,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 87
+   },
+   {
+    "track": 50,
+    "command": 11,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 50,
+    "command": 12,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 51,
+    "command": 9,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 51,
+    "command": 10,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 54,
+    "command": 2,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 54,
+    "command": 3,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 55,
+    "command": 0,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 55,
+    "command": 1,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 57,
+    "command": 9,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 57,
+    "command": 10,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 57,
+    "command": 15,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 87
+   },
+   {
+    "track": 59,
+    "command": 11,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 59,
+    "command": 12,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 59,
+    "command": 17,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 87
+   },
+   {
+    "track": 61,
+    "command": 11,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 61,
+    "command": 12,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 61,
+    "command": 17,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 87
+   },
+   {
+    "track": 62,
+    "command": 11,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 62,
+    "command": 12,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 114
+   },
+   {
+    "track": 62,
+    "command": 17,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 87
+   },
+   {
+    "track": 64,
+    "command": 1,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 85
+   },
+   {
+    "track": 64,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 283
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd": [
+   {
+    "track": 1,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 112
+   },
+   {
+    "track": 21,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 21,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 22,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 22,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 23,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 23,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 24,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 24,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 26,
+    "command": 10,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 459
+   },
+   {
+    "track": 26,
+    "command": 11,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 460
+   },
+   {
+    "track": 28,
+    "command": 6,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 383
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd": [
+   {
+    "track": 1,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 112
+   },
+   {
+    "track": 21,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 21,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 22,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 22,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 23,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 23,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 24,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 24,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 26,
+    "command": 0,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 45
+   },
+   {
+    "track": 26,
+    "command": 11,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 459
+   },
+   {
+    "track": 26,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 460
+   },
+   {
+    "track": 28,
+    "command": 6,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 383
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd": [
+   {
+    "track": 1,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 112
+   },
+   {
+    "track": 21,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 21,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 22,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 22,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 23,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 23,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 24,
+    "command": 2,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 24,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 416
+   },
+   {
+    "track": 26,
+    "command": 0,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 45
+   },
+   {
+    "track": 26,
+    "command": 11,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 459
+   },
+   {
+    "track": 26,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 460
+   },
+   {
+    "track": 28,
+    "command": 6,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 383
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd": [
+   {
+    "track": 2,
+    "command": 2,
+    "opcode": "0x73000005",
+    "kind": "motion",
+    "source_id": 19
+   },
+   {
+    "track": 8,
+    "command": 0,
+    "opcode": "0x73000005",
+    "kind": "motion",
+    "source_id": 19
+   },
+   {
+    "track": 8,
+    "command": 8,
+    "opcode": "0x73000005",
+    "kind": "motion",
+    "source_id": 19
+   },
+   {
+    "track": 10,
+    "command": 0,
+    "opcode": "0x73000005",
+    "kind": "motion",
+    "source_id": 19
+   },
+   {
+    "track": 21,
+    "command": 1,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 4
+   },
+   {
+    "track": 21,
+    "command": 9,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 383
+   },
+   {
+    "track": 26,
+    "command": 9,
+    "opcode": "0x73000062",
+    "kind": "tracer",
+    "source_id": 416
+   },
+   {
+    "track": 31,
+    "command": 2,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 119
+   },
+   {
+    "track": 35,
+    "command": 1,
+    "opcode": "0x73000005",
+    "kind": "motion",
+    "source_id": 19
+   },
+   {
+    "track": 40,
+    "command": 3,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 121
+   },
+   {
+    "track": 40,
+    "command": 4,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 63
+   },
+   {
+    "track": 40,
+    "command": 5,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 126
+   },
+   {
+    "track": 40,
+    "command": 6,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 126
+   },
+   {
+    "track": 42,
+    "command": 1,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 42,
+    "command": 2,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 88
+   },
+   {
+    "track": 46,
+    "command": 4,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 45
+   },
+   {
+    "track": 51,
+    "command": 9,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 34
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_20.ebd": [
+   {
+    "track": 9,
+    "command": 6,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 126
+   },
+   {
+    "track": 9,
+    "command": 12,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 129
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_1.ebd": [
+   {
+    "track": 6,
+    "command": 0,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 85
+   },
+   {
+    "track": 6,
+    "command": 3,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 458
+   },
+   {
+    "track": 6,
+    "command": 8,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 604
+   },
+   {
+    "track": 6,
+    "command": 10,
+    "opcode": "0x73000026",
+    "kind": "effect",
+    "source_id": 383
+   }
+  ],
+  "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd": [
+   {
+    "track": 35,
+    "command": 0,
+    "opcode": "0x73000063",
+    "kind": "sound",
+    "source_id": 33
+   }
+  ]
+ },
+ "audit": {
+  "actors": [
+   {
+    "row": 160,
+    "scripts": [
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_0.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_0.ebd",
+     "Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_30.ebd",
+     "Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_30.ebd",
+     "Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_31.ebd",
+     "Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_31.ebd",
+     "Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_32.ebd",
+     "Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_32.ebd",
+     "Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_33.ebd",
+     "Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_33.ebd"
+    ],
+    "name": "MOB24A Shield Object",
+    "base_tag": "MOB04D",
+    "model": {
+     "archive": "Obj/E3D_MOB24A_01_SHIELD/E3D_MOB24A_01_SHIELD",
+     "source": "package"
+    },
+    "motion1": {
+     "archive": "Obj/E3D_MOB24A_01_SHIELD/E3D_MOB24A_01_SHIELD_BASE_MOTION1",
+     "source": "package"
+    }
+   },
+   {
+    "row": 158,
+    "scripts": [
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_1.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_6.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_6.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_6.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd"
+    ],
+    "name": "Item_Dummy",
+    "base_tag": "MOB04B",
+    "model": {
+     "archive": "Obj/E3D_COMMON_ITEM_DUMMY_01/E3D_COMMON_ITEM_DUMMY_01",
+     "source": "package"
+    }
+   },
+   {
+    "row": 162,
+    "scripts": [
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd"
+    ],
+    "name": "MOB24 Bit",
+    "base_tag": "MOB04F",
+    "model": {
+     "archive": "Obj/E3D_MOB24A_03_BEE/E3D_MOB24A_03_BEE",
+     "source": "package"
+    },
+    "motion1": {
+     "archive": "Obj/E3D_MOB24A_03_BEE/E3D_MOB24A_03_BEE_BASE_MOTION1",
+     "source": "package"
+    }
+   },
+   {
+    "row": 161,
+    "scripts": [
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd",
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd"
+    ],
+    "name": "MOB24A Needle",
+    "base_tag": "MOB04E",
+    "model": {
+     "archive": "Obj/E3D_MOB24A_02_NEEDLE/E3D_MOB24A_02_NEEDLE",
+     "source": "package"
+    },
+    "motion1": {
+     "archive": "Obj/E3D_MOB24A_02_NEEDLE/E3D_MOB24A_02_NEEDLE_BASE_MOTION1",
+     "source": "package"
+    }
+   },
+   {
+    "row": 159,
+    "scripts": [
+     "Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_6.ebd"
+    ],
+    "name": "Beam",
+    "base_tag": "MOB04C",
+    "model": {
+     "archive": "Obj/E3D_xEF_MAGIC_BEAM/E3D_xEF_MAGIC_BEAM",
+     "source": "package"
+    }
+   }
+  ],
+  "problems": []
+ },
+ "probe_overlays": [
+  {
+   "path": "Character/MOB24A/MOB24A_BASE_MOTION1.elixir.gz",
+   "replaced_sha256": "15db5a92f1224315f65f70713ff963c2bab45d57571deaa6a52deec2ae805689",
+   "probe_sha256": "15db5a92f1224315f65f70713ff963c2bab45d57571deaa6a52deec2ae805689"
+  },
+  {
+   "path": "Character/MOB24A/MOB24A_MODEL.elixir.gz",
+   "replaced_sha256": "52f50b9f7d5cba0580ccc198779674d1c88a6d449693293255ed3f26161a6028",
+   "probe_sha256": "76482175d5f674b8624094c67684bb52cce60d1bd6ae1280a197a5eaea249ed2"
+  },
+  {
+   "path": "Obj/E3D_MOB24A_01_SHIELD/E3D_MOB24A_01_SHIELD.elixir.gz",
+   "replaced_sha256": "27a6f5dbc6bc9d7710f7f8bc011269038a043b1177a3aa66b8a7c2fa49469738",
+   "probe_sha256": "27a6f5dbc6bc9d7710f7f8bc011269038a043b1177a3aa66b8a7c2fa49469738"
+  },
+  {
+   "path": "Obj/E3D_MOB24A_01_SHIELD/E3D_MOB24A_01_SHIELD_BASE_MOTION1.elixir.gz",
+   "replaced_sha256": "7d6010b1a4b940f7b5605aefbcfe35a571dfdee7036acede152ba6b3d70a13f8",
+   "probe_sha256": "7d6010b1a4b940f7b5605aefbcfe35a571dfdee7036acede152ba6b3d70a13f8"
+  },
+  {
+   "path": "Obj/E3D_MOB24A_02_NEEDLE/E3D_MOB24A_02_NEEDLE.elixir.gz",
+   "replaced_sha256": "b5e8b5633515de47aff412bf3f8c4036ef988effddbdf16c298e3031695b951e",
+   "probe_sha256": "b5e8b5633515de47aff412bf3f8c4036ef988effddbdf16c298e3031695b951e"
+  },
+  {
+   "path": "Obj/E3D_MOB24A_02_NEEDLE/E3D_MOB24A_02_NEEDLE_BASE_MOTION1.elixir.gz",
+   "replaced_sha256": "12195b3c5fa38e16dd145bb5ce9452c8d531db2ebdf1b324e32feff2bb1f8ced",
+   "probe_sha256": "12195b3c5fa38e16dd145bb5ce9452c8d531db2ebdf1b324e32feff2bb1f8ced"
+  },
+  {
+   "path": "Obj/E3D_MOB24A_03_BEE/E3D_MOB24A_03_BEE.elixir.gz",
+   "replaced_sha256": "d8831349fd66627359183ce487c0f3799ed2fab8b0cbd94be1ea369d30d2ff13",
+   "probe_sha256": "d8831349fd66627359183ce487c0f3799ed2fab8b0cbd94be1ea369d30d2ff13"
+  },
+  {
+   "path": "Obj/E3D_MOB24A_03_BEE/E3D_MOB24A_03_BEE_BASE_MOTION1.elixir.gz",
+   "replaced_sha256": "2e19c0074dd328d984cbb98fc93529216c1a51b911ab728bd68a2219ffda439a",
+   "probe_sha256": "2e19c0074dd328d984cbb98fc93529216c1a51b911ab728bd68a2219ffda439a"
+  }
+ ],
+ "files": {
+  "BattleMonsterImage.bin": "0d115309f54aa5d2abf71398ef87ef8e7a253634b9822302e1764436a23f8956",
+  "BattleSkillImage.bin": "114bc63a4380c7ab71f0e769c887e8f486776fc504c354f03ea5ae1127ca7692",
+  "BattleTablePlan.bin": "6994496fb89fec20f5c25862eed69718f4e5ff93ba888ce0f200fcde0bef2d42",
+  "PACK00_01/Data/Win32/Character/MOB24A/MOB24A_BASE_MOTION1.elixir.gz": "15db5a92f1224315f65f70713ff963c2bab45d57571deaa6a52deec2ae805689",
+  "PACK00_01/Data/Win32/Character/MOB24A/MOB24A_MODEL.elixir.gz": "76482175d5f674b8624094c67684bb52cce60d1bd6ae1280a197a5eaea249ed2",
+  "PACK00_01/Data/Win32/Obj/E3D_COMMON_ITEM_DUMMY_01/E3D_COMMON_ITEM_DUMMY_01.elixir.gz": "528e4dec85d380ee97729daba07f0fe5b090fdf683ee1a3d3cbbe3a73e7d2fcb",
+  "PACK00_01/Data/Win32/Obj/E3D_MOB24A_01_SHIELD/E3D_MOB24A_01_SHIELD.elixir.gz": "27a6f5dbc6bc9d7710f7f8bc011269038a043b1177a3aa66b8a7c2fa49469738",
+  "PACK00_01/Data/Win32/Obj/E3D_MOB24A_01_SHIELD/E3D_MOB24A_01_SHIELD_BASE_MOTION1.elixir.gz": "7d6010b1a4b940f7b5605aefbcfe35a571dfdee7036acede152ba6b3d70a13f8",
+  "PACK00_01/Data/Win32/Obj/E3D_MOB24A_02_NEEDLE/E3D_MOB24A_02_NEEDLE.elixir.gz": "b5e8b5633515de47aff412bf3f8c4036ef988effddbdf16c298e3031695b951e",
+  "PACK00_01/Data/Win32/Obj/E3D_MOB24A_02_NEEDLE/E3D_MOB24A_02_NEEDLE_BASE_MOTION1.elixir.gz": "12195b3c5fa38e16dd145bb5ce9452c8d531db2ebdf1b324e32feff2bb1f8ced",
+  "PACK00_01/Data/Win32/Obj/E3D_MOB24A_03_BEE/E3D_MOB24A_03_BEE.elixir.gz": "d8831349fd66627359183ce487c0f3799ed2fab8b0cbd94be1ea369d30d2ff13",
+  "PACK00_01/Data/Win32/Obj/E3D_MOB24A_03_BEE/E3D_MOB24A_03_BEE_BASE_MOTION1.elixir.gz": "2e19c0074dd328d984cbb98fc93529216c1a51b911ab728bd68a2219ffda439a",
+  "PACK00_01/Data/Win32/Obj/E3D_xEF_MAGIC_BEAM/E3D_xEF_MAGIC_BEAM.elixir.gz": "11e84b4c9cf6585ad68a8ba49be245ecb3ffef8846c09e1e38ed652d586da17f",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_0.ebd": "37169dcecf475f71bd2ca40b7fcf8eddab5ba3a68e5856fba9ed52db8950b120",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_1.ebd": "2f6313e30aa5d4ba64c4a20067c96a5e392d101f88285157aee0389e3ae6dba6",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_10.ebd": "c2cec4a36630dced4ace2c3394a7bc47ad4e17a8fd7fb21c612be9fc80552538",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_2.ebd": "28ceaa0e015c91f48dcb739e956addfe4fd04af8e70173cd8ea362859a35da29",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_20.ebd": "58d695512ebe8477a26530a1a298771be05a6e3dbbff3df369c1e349bd27d0db",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_3.ebd": "7660f8faa587e897d4973835429a04ee2bb725ae89b99783b7abec8d5f924cda",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_4.ebd": "d6b3c3e0e1d28e711bb2fcf3f366c7a3a19674de971f7dc6edb5fdd8269a0e6e",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_5.ebd": "3eee27551e93938605eb9dee045cd15f59e66d5bf37b26a44e26d490206e4fc1",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_6.ebd": "e94cfcf0c4b4aece257c9daf617716e8cb4cc7591148597431881015455debd1",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_7.ebd": "b1d40da4ca85f7854e065eb3fe3de5676765569229fc289dbd20d9235e587ea5",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_8.ebd": "42db65118f9651c69ba167a95540dbd56c8742620f47e4b038b25489cbdb6e12",
+  "PACK01/Event/skill/Dusk_Skill_MONSTER_BOSS_TRUEBOSS_00_9.ebd": "bce5dd1fc2c7fc70a9f24a4ca8532d55ee26cdf71c67f04eb54c70fe5d8ed8ce",
+  "PACK01/Event/skill/Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_30.ebd": "37169dcecf475f71bd2ca40b7fcf8eddab5ba3a68e5856fba9ed52db8950b120",
+  "PACK01/Event/skill/Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_31.ebd": "37169dcecf475f71bd2ca40b7fcf8eddab5ba3a68e5856fba9ed52db8950b120",
+  "PACK01/Event/skill/Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_32.ebd": "37169dcecf475f71bd2ca40b7fcf8eddab5ba3a68e5856fba9ed52db8950b120",
+  "PACK01/Event/skill/Skill_MONSTER_DUSK_BOSS_TRUEBOSS_04_33.ebd": "37169dcecf475f71bd2ca40b7fcf8eddab5ba3a68e5856fba9ed52db8950b120",
+  "PACK01/Saves/chara/Chara.xml": "0a3d0fa6d812a0c8d6a751c6aa2ac45085a8e557bea09b2f8c1cb5213a5ddf8d",
+  "PACK01/Saves/chara/CharaBase.xml": "32ec66732b3c14c23c6871cb52d60695fbae965f17f37c113c0f966cc999921c",
+  "PACK01/Saves/chara/CharaDiv.xml": "9e17493cf6e94eb3fd6bb54125b459916cd50227dfb895307895d918b9a3ced8",
+  "PACK01/Saves/chara/CharaEffect.xml": "99b7714437be72ceba3fa53888d83d2b8c16f30ada032a76f6e83e3094b9fc5e",
+  "PACK01/Saves/chara/CharaPartsChange.xml": "7352b480069cc589039e435cd64bd881641a381cbda613cd8af878c94579bdae",
+  "sophie_voice/EnglishVoice/Series15000.fp": "605da8298e24cc43e2b54eba2fc895951ab2e60a290d8864d1bcb9c537924f9f",
+  "sophie_voice/EnglishVoice/Series15000.fpl": "5464983db4d8f5ed1fae58b82bb9942777d7e6207014edd6c085c03ce0213043",
+  "sophie_voice/Voice/Series15000.fp": "a198ac15d9cca3e89aadc1cb48374941946258a6b2df0168c4ed318799fd5bb9",
+  "sophie_voice/Voice/Series15000.fpl": "d5158a2d1ea915dba20e6e3b89c2c6388f44076b1bc911948c689f6393cbb39d"
+ }
+}

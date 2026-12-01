@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<root>
+	<camera boundary_min="0.0, 0.0, 0.0" boundary_max="0.0, 0.0,0.0" center_position2="0,0,0" zoom_mode="XZ" free_camera="false" tracking_y_vector="true">
+		<area tlPosition="-400.0, 0.0, -400.0" brPosition="400.0, 0.0, 400.0" tag="CLOSELY_Z">
+			<point length="3.0" radian="290.0" lookRad="10.0" pitchMax="15.0" pitchMin="5.0" fov="60.0" diffPosition=" 0.0, 1.5,  2.0" position="0.0, 0.0,  70.0" bumper_follow_speed="5.0" zoom_time="1.0" zoom_distance="0.0" />
+			<point length="6.0" radian="270.0" lookRad=" 7.5" pitchMax="15.0" pitchMin="5.0" fov="60.0" diffPosition=" 0.0, 1.2, -1.0" position="0.0, 0.0, 100.0" bumper_follow_speed="5.0" zoom_time="1.0" zoom_distance="0.0" />
+		</area>
+	</camera>
+	<cameraV boundary_min="0.0, 0.0, 0.0" boundary_max="0.0, 0.0,0.0" center_position2="0,0,0" zoom_mode="XZ" free_camera="false" tracking_y_vector="true">
+		<area tlPosition="-400.0, 0.0, -400.0" brPosition="400.0, 0.0, 400.0" tag="CLOSELY_Z">
+			<point length="3.0" radian="290.0" lookRad="10.0" pitchMax="15.0" pitchMin="5.0" fov="60.0" diffPosition=" 0.0, 1.5,  2.0" position="0.0, 0.0,  70.0" bumper_follow_speed="5.0" zoom_time="1.0" zoom_distance="0.0" />
+			<point length="6.0" radian="270.0" lookRad=" 7.5" pitchMax="15.0" pitchMin="5.0" fov="60.0" diffPosition=" 0.0, 1.2, -1.0" position="0.0, 0.0, 100.0" bumper_follow_speed="5.0" zoom_time="1.0" zoom_distance="0.0" />
+		</area>
+	</cameraV>
+	<user_zoom relative_limit="8.0" />
+	<fog start="10.0" end="100.0" ambient="1.0" mieG="0.5" rayleighPow="20.0" mieRGB="0.000, 0.200, 0.000, 1.000" rayleighRGB="0.100, 0.100, 0.700, 1.000" />
+	<light ambient="0.300, 0.200, 0.200, 0.300">
+		<param type="PARALLEL" rot="30.0, 40.0, 0.0" color="0.500, 0.600, 0.500, 1.000" />
+		<param type="PARALLEL" rot="30.0, 70.0, 0.0" color="0.600, 0.200, 0.500, 1.000" />
+
+		<param type="POINT" pos="115.0, 25.0, 95.0" color="0.000, 1.000, 1.000, 1.000" ambient="1.000, 1.000, 1.000, 1.000" att0="0.5" att1="0.007" att2="0.04" range="25.0" />
+		<param type="POINT" pos="107.0, -9.0, 93.0" color="0.000, 1.000, 1.000, 1.000" ambient="1.000, 1.000, 1.000, 1.000" att0="0.5" att1="0.007" att2="0.04" range="10.0" />
+
+		<param type="POINT" pos="128.0, 20.0, 65.0" color="0.000, 0.000, 1.000, 1.000" ambient="0.500, 0.750, 1.000, 1.000" att0="0.5" att1="0.007" att2="0.04" range="10.0" />
+
+	</light>
+	<chara_shader light_dir="2.0, -1.0, -1.0" light_color="0.4, 0.4, 0.7, 0.5" rim_light_dir="2.56, -2.67, 1.0" rim_light_color="0.6, 0.75, 1.0, 1.0" point_light_strength="0.1, 0.0, 0.0, 0.0" />
+	<hdr threshold="0.1" glow_add_rate="1.0" />
+	<pattern_map speed_u="0.005" speed_v="0.005" area_width="140.0" area_height="140.0" />
+	<sphere offset="0.0, -20.0, 0.0" scale="1.0, 1.0, 1.0" tracking_camera="true" />
+	<wind_root>
+		<wind dir="1.0, 0.0, 0.0" power="30.0" freq="10.0" shift="0.0" />
+		<wind dir="0.0, 0.0, -1.0" power="30.0" freq="10.0" shift="5.0" />
+		<n_shaker keyword="xN1_" weight="50.0" axis="5.0, 5.0, 5.0" max_angle="10.0" axis_power="10.0" char_range="1.0" char_power="10.0" />
+		<v_shaker keyword="xV1_" weight="800.0" root_height="0.0" height="0.5" shake_time="10.0" shift_x="2.0" shift_z="2.0" />
+		<v_shaker keyword="xV2_" weight="800.0" root_height="0.0" height="0.5" shake_time="10.0" shift_x="1.0" shift_z="1.0" />
+	</wind_root>
+</root>

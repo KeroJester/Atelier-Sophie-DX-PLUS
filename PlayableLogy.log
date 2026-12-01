@@ -1,0 +1,144 @@
+[PlayableLogy] Initializing Atelier Sophie DX Playable Logy Mod...
+[PlayableLogy] Enabled=1 Mode=SLOT10 (10th Party Member) AutoRecruit=1 DiagScan=0
+[PlayableLogy] IAT hooks installed: PARTIAL (CFW=00006fffffebd204 CFA=0000000000000000 RF=00006fffffebffc4 SFPE=00006fffffec09e4 GFSE=00006fffffebe5b4 CH=00006fffffebce[DuskStage] monster 177 MONSTER_DUSK_BOSS_TRUEBOSS_04 (Flameu): 4 stat variants, model row 157
+[DuskStage] 18 appended skills verified
+[DuskStage] 376 references, 41 bounds, 1 formation rows, 1 monsters, 18 skills verified in scratch
+[DuskStage] activated: encounters 451..451, monsters 177..177, skills 725..742
+[DuskStage] Additive battle tables are active
+[Slot10] Installing 10th Party Member (PARTY_LOGIX) patches (base=0x140000000, mainTid=472)...
+[Slot10] Patched PartyMember::ValidateId_2d4f90 @ 0x002d4f97
+[Slot10] Patched PartyMember::GetCharaId @ 0x002d5155
+[Slot10] Patched CharaIdToPartyId @ 0x002d5165
+[Slot10] Patched PartyMember::SkillList_2d53db @ 0x002d53db
+[Slot10] Patched PartyMember::SkillList_2d5436 @ 0x002d5436
+[Slot10] Patched PartyMember::Skill_2d552f @ 0x002d552f
+[Slot10] Patched PartyMember::Skill_2d556f @ 0x002d556f
+[Slot10] Patched PartyMember::Skill_2d55b9 @ 0x002d55b9
+[Slot10] Patched PartyMember::Skill_2d5606 @ 0x002d5606
+[Slot10] Patched PartyMember::Skill_2d560c @ 0x002d560c
+[Slot10] Patched PartyMember::Skill_2d5670 @ 0x002d5670
+[Slot10] Patched PartyMember::Skill_2d56e4 @ 0x002d56e4
+[Slot10] Patched PartyMember::Skill_2d57f1 @ 0x002d57f1
+[Slot10] Patched PartyMember::Skill_2d583a @ 0x002d583a
+[Slot10] Patched PartyMember::Skill_2d5a0b @ 0x002d5a0b
+[Slot10] Patched PartyMember::Skill_2d5ab1 @ 0x002d5ab1
+[Slot10] Patched PartyMember::Skill_2d5b5e @ 0x002d5b5e
+[Slot10] Patched PartyMember::Skill_2d5c9e @ 0x002d5c9e
+[Slot10] Patched PartyMember::RecalcStats_2d61c8 @ 0x002d61c8
+[Slot10] Patched IsValidPartyId @ 0x002d6250
+[Slot10] Patched PartyRoster::AddBattle @ 0x0032a082
+[Slot10] Patched PartyRoster::RemoveBattle @ 0x0032a0c0
+[Slot10] Patched PartyRoster::SetBattleSlot @ 0x0032a102
+[Slot10] Patched PartyRoster::CheckJoined @ 0x0032a29a
+[Slot10] Patched PartyRoster::FindRosterSlot @ 0x0032aa62
+[Slot10] Patched PartyRoster::CanJoin @ 0x0032aa90
+[Slot10] Patched PartySelect::EnableGridSlot @ 0x003aea3f
+[Slot10] Patched PartyIcon::SetPortrait @ 0x003b4242
+[Slot10] Patched Formation::SetDiamondSlots @ 0x003b4a1b
+[Slot10] Patched Formation::SetSingleDiamondSlot @ 0x003b519f
+[Slot10] Patched Equip::GetUsedItemPoints @ 0x003a3314
+[Slot10] Patched Equip::GetMaxItemPoints @ 0x003a3494
+[Slot10] Patched EquipSlotList::RefreshBattleTab @ 0x000cbb92
+[Slot10] Patched EquipSlotList::SetPartyId @ 0x000cbdef
+[Slot10] Patched EquipSlotList::RefreshItemTab @ 0x000cbeed
+[Slot10] Detoured GrowMgr::AddGrowExp @ 0x003f9770 (stolen=16)
+[Slot10] Replaced GrowMgr::AddGrowPts @ 0x003f9830
+[Slot10] Replaced GrowMgr::AddGrowField2 @ 0x003f9840
+[Slot10] Detoured GrowMgr::CheckSkillGrowState @ 0x003f9850 (stolen=15)
+[Slot10] Replaced GrowMgr::UpdateGrowExp @ 0x003f9910
+[Slot10] Replaced GrowMgr::GetGrowExp @ 0x003f9980
+[Slot10] Replaced GrowMgr::GetGrowNodeVec @ 0x003f9990
+[Slot10] Replaced GrowMgr::GetGrowPtsPtr @ 0x003f99d0
+[Slot10] Replaced GetPartyMemberById_3cea50 @ 0x003cea50
+[Slot10] Replaced GetPartyMemberById_3cea80 @ 0x003cea80
+[Slot10] Replaced PartyRoster::FillActivePtrs @ 0x0032a4e0
+[Slot10] Replaced PartyRoster::GetJoinedMember @ 0x0032a7f0
+[Slot10] Replaced PartyRoster::FillJoinedPtrs @ 0x0032a950
+[Slot10] Replaced PartyRoster::GetAllJoined_LogyPtr @ 0x0032a88f
+[Slot10] Replaced BattleItemMenu::GetMember_3d0e7c @ 0x003d0e7c
+[Slot10] Replaced BattleItems::CollectAll_3ce54a @ 0x003ce54a
+[Slot10] Patched BattleItems::CollectAll_Loop10 @ 0x003ce5cb
+[Slot10] Replaced BattleItems::SyncUsed_3d85e7 @ 0x003d85e7
+[Slot10] Patched BattleItems::SyncUsed_Loop10 @ 0x003d864c
+[Slot10] Replaced BattleItemUse::SelectScript_40e2f3 @ 0x0040e2f3
+[Slot10] Replaced InlPM_redir_32a808 @ 0x0032a808
+[Slot10] Patched InlPM_cmp8_3ce13d @ 0x003ce13d
+[Slot10] Replaced InlPM_redir_3ce142 @ 0x003ce142
+[Slot10] Patched InlPM_cmp8_3ce600 @ 0x003ce600
+[Slot10] Replaced InlPM_redir_3ce621 @ 0x003ce621
+[Slot10] Patched InlPM_cmp8_3d0b60 @ 0x003d0b60
+[Slot10] Replaced InlPM_redir_3d0b68 @ 0x003d0b68
+[Slot10] Patched InlPM_cmp8_3dd9f0 @ 0x003dd9f0
+[Slot10] Replaced InlPM_redir_3dda0c @ 0x003dda0c
+[Slot10] Redirected 5 inlined g_partyMembers(0x3d0) sites -> isolated g_logyMember!
+[Slot10] Replaced GetLevelStat @ 0x002d6300
+[Slot10] Replaced GetInitialPartyInfo @ 0x002d6340
+[Slot10] Replaced GetShortJpName @ 0x002d63f0
+[Slot10] Replaced GetGender @ 0x002d6410
+[Slot10] Replaced GetLocalizedName @ 0x002d6430
+[Slot10] Replaced GetGrowthRatesPtr @ 0x002d64c0
+[Slot10] Replaced GetSkillTablePtr @ 0x002d64e0
+[Slot10] Replaced GetPartyTagName @ 0x002d6750
+[Slot10] Replaced SkillHelper_2d6260 @ 0x002d6260
+[Slot10] Replaced SkillHelper_2d62b0 @ 0x002d62b0
+[Slot10] Replaced SkillHelper_2d6500 @ 0x002d6500
+[Slot10] Replaced SkillHelper_2d6550 @ 0x002d6550
+[Slot10] Replaced SkillHelper_2d65a0 @ 0x002d65a0
+[Slot10] Replaced SkillHelper_2d6600 @ 0x002d6600
+[Slot10] Replaced SkillHelper_2d6660 @ 0x002d6660
+[Slot10] Replaced SkillHelper_2d6690 @ 0x002d6690
+[Slot10] Replaced SkillHelper_2d66f0 @ 0x002d66f0
+[Slot10] Replaced InitPartyMemberData @ 0x002d6770
+[Slot10] Detoured WeaponCtrl::Init_Trace @ 0x00049de0 (stolen=15)
+[Slot10] Replaced WeaponCtrl::SetVisible @ 0x00049fb0
+[Slot10] Replaced WeaponCtrl::SetVisibleBit @ 0x00049fc0
+[Slot10] Replaced GetBattleSkillVoice_Trace @ 0x0040c620
+[Slot10] Replaced PlayBattleSkillVoice_Isolated @ 0x00410fd0
+[Slot10] Replaced PlayBattleVoice_Isolated @ 0x0041e912
+[Slot10] Hooked vtable UserSave::Dtor @ 0x008d3ef0[0] (orig=00000001401385c0)
+[Slot10] Hooked vtable UserSave::Update @ 0x008d3ef0[1] (orig=0000000140138620)
+[Slot10] Hooked vtable UserLoad::Dtor @ 0x008d3e28[0] (orig=0000000140137aa0)
+[Slot10] Hooked vtable UserLoad::Update @ 0x008d3e28[1] (orig=0000000140137b00)
+[Slot10] Detoured Party::GetJoinedMembers @ 0x003ceb20 (stolen=18)
+[Slot10] Detoured Party::GetAllMembers @ 0x003cec10 (stolen=18)
+[Slot10] Detoured Party::GetAllMembers3c0 @ 0x003cee10 (stolen=18)
+[Slot10] Detoured Party::GetEquippedWeaponModelNo @ 0x003ce130 (stolen=16)
+[Slot10] Patched FMSquadStatus::Refresh(cmp eax,8->9) @ 0x0008f002
+[Slot10] Patched FMSquadStatusRow::Update(cmp [rcx+20],8->9) @ 0x0008f07a
+[Slot10] Detoured Skill::GetSkillName @ 0x003297c0 (stolen=15)
+[Slot10] Patched Fallen Ruins field XML @ 0x00186839
+[Slot10] Patched Flameu battle arena settings @ 0x0040ef12
+[Slot10] Patched Flameu enemy-target camera @ 0x0037906a
+[Slot10] Detoured Fallen Ruins camera raycast @ 0x006070f0 (stolen=15)
+[Slot10] Patched Fallen Ruins world-map name @ 0x00ed4a40
+[Slot10] Hooked vtable FMStateChangeFieldMap::Enter @ 0x00a9c4d8[4] (orig=000000014044c070)
+[Slot10] Hooked vtable FMStateChangeFieldMap::Destroy @ 0x00a9c4d8[0] (orig=000000014044a460)
+[Slot10] Patched Fallen Ruins door sound @ 0x0012a080
+[Slot10] Detoured Fallen Ruins positional sound @ 0x00129ff0 (stolen=14)
+[Slot10] Hooked vtable FMStateChangeWorldMap::Enter @ 0x00a9c508[4] (orig=000000014044c0e0)
+[FallenRuins] Fallen Palace world-map entry (field slot 77) loads AREA_13_01.
+[Slot10] Detoured Flameu battle event trace @ 0x00173f00 (stolen=15)
+[Slot10] Hooked vtable Flameu field probe @ 0x00a9c4a8[1] (orig=000000014044bcb0)
+[Slot10] All 10th Party Member patches installed! Press F9 (or AutoRecruit=1) in-game.
+[FlameuStage] Prepared BF_POINT25 battle arena archives
+[VFS] Mounted Virtual PAK PACK00_00.PAK: 277 entries (14 overlays, virtSize=872352834)
+[DuskStage] Prepared 10 files for PACK00_01
+[VFS] Mounted Virtual PAK PACK00_01.PAK: 1811 entries (36 overlays, virtSize=803176002)
+[VFS] Mounted Virtual PAK PACK00_02.PAK: 1060 entries (6 overlays, virtSize=851090448)
+[DuskStage] Prepared 21 files for PACK01
+[XML] Patched CharaBase.xml: PC09A battle motion bindings updated
+[XML] Patched CharaDiv.xml: injected 35 authentic Shallie PC61 Div entries for PC09A
+[XML] Patched CharaWeapon.xml: added PC09A WeaponNo 0..4 -> P_M_Wep_A_Sword1..5
+[XML] Patched itemData.xml: PC09 equip flag on 85 armor/accessory items, 5 Logy weapons cloned from Julio
+[XML] Patched SysMess.xml: swapped 11 CHARA_PAMELA/CHARA_LOGIX exploration voice pairs for PARTY_LOGIX (slot 9)
+[XML] SLOT10: patched etc_a17_battle_characutin_0009 -> Logy portrait
+[XML] SLOT10: patched 5 entries in uis_a17_item_l.xml (0271..0275 -> Logy Alchemic Swords)
+[VFS] SLOT10: cloned 20 battle skill & item-use .ebd scripts for PARTY_LOGIX / PC09A
+[VFS] Mounted Virtual PAK PACK01.PAK: 6318 entries (72 overlays, virtSize=28460167)
+[VFS-Voice] Redirected S:\steamapps\common\Atelier Sophie DX\Data\Win32\Sound\Voice\Series15000.fpl -> VFS Series15000
+[Sidecar] UserLoad started
+[Sidecar] UserLoad reading SAVE DATA00.pcsave
+[Sidecar] Loaded Logy v2 from SAVE DATA00.logy.bin (lv=20 exp=10000 hp=153 wepId=625 growPts=0 growExp=0 activeSlot=3)
+[Slot10] Patched 5 Blacksmith recipes for Logy (621..625: Alchemic Sword -> Tauzent Blitz)
+[Slot10] Patched RAM ItemData (00000000435800e0): 100 equippable/usable items + 5 dedicated Alchemic Swords (621..625)
+[Sidecar] Restored Logy into active battle slot 3

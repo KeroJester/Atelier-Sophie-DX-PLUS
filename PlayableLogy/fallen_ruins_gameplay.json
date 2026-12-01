@@ -1,0 +1,352 @@
+{
+  "AREA_13_01": {
+    "display_name": "Fallen City - Outer Block 1",
+    "alternate_display_name": "Fallen Garden(Floating City Core) 1",
+    "default_spawn_xyz": [
+      55.0,
+      8.0,
+      69.0
+    ],
+    "music": "DISC:Sound/BGM/fm_last01.kvs",
+    "transitions": [
+      {
+        "trigger_xyz": [
+          76.8,
+          3.2,
+          82.0
+        ],
+        "trigger_size_xyz": [
+          2.0,
+          10.0,
+          2.0
+        ],
+        "prompt_size_xyz": [
+          2.5,
+          10.0,
+          2.5
+        ],
+        "trigger_yaw_degrees": 0.0,
+        "destination": "AREA_13_02",
+        "spawn_xyz": [
+          66.2,
+          -1.2,
+          83.5
+        ],
+        "spawn_yaw_degrees": 180.0
+      }
+    ],
+    "gathering_pool": [
+      {
+        "source_item_id": 103,
+        "weight": 50
+      },
+      {
+        "source_item_id": 11,
+        "weight": 30
+      },
+      {
+        "source_item_id": 99,
+        "weight": 15
+      },
+      {
+        "source_item_id": 100,
+        "weight": 5
+      }
+    ]
+  },
+  "AREA_13_02": {
+    "display_name": "Fallen City - Outer Block 2",
+    "alternate_display_name": "Fallen Garden(Floating City Core) 2",
+    "default_spawn_xyz": [
+      63.419,
+      -0.675,
+      86.13
+    ],
+    "music": "DISC:Sound/BGM/fm_last01.kvs",
+    "transitions": [
+      {
+        "trigger_xyz": [
+          64.0,
+          -0.1,
+          87.7
+        ],
+        "trigger_size_xyz": [
+          5.0,
+          10.0,
+          2.5
+        ],
+        "prompt_size_xyz": [
+          5.0,
+          10.0,
+          3.0
+        ],
+        "trigger_yaw_degrees": 0.0,
+        "destination": "AREA_13_01",
+        "spawn_xyz": [
+          74.3,
+          4.4,
+          85.7
+        ],
+        "spawn_yaw_degrees": -35.0
+      },
+      {
+        "trigger_xyz": [
+          107.5,
+          -5.6,
+          100.6
+        ],
+        "trigger_size_xyz": [
+          2.0,
+          10.0,
+          2.0
+        ],
+        "prompt_size_xyz": [
+          2.5,
+          10.0,
+          2.5
+        ],
+        "trigger_yaw_degrees": 0.0,
+        "destination": "AREA_13_03",
+        "spawn_xyz": [
+          101.5,
+          8.0,
+          120.3
+        ],
+        "spawn_yaw_degrees": 90.0
+      }
+    ],
+    "gathering_pool": [
+      {
+        "source_item_id": 75,
+        "weight": 40
+      },
+      {
+        "source_item_id": 12,
+        "weight": 30
+      },
+      {
+        "source_item_id": 141,
+        "weight": 20
+      },
+      {
+        "source_item_id": 142,
+        "weight": 10
+      }
+    ]
+  },
+  "AREA_13_03": {
+    "display_name": "Fallen City - Interior 1",
+    "alternate_display_name": "Fallen Garden(Floating City Core) 3",
+    "default_spawn_xyz": [
+      100.0,
+      8.0,
+      120.0
+    ],
+    "music": "DISC:Sound/BGM/fm_last01.kvs",
+    "transitions": [
+      {
+        "trigger_xyz": [
+          98.2,
+          8.0,
+          120.4
+        ],
+        "trigger_size_xyz": [
+          2.0,
+          10.0,
+          5.0
+        ],
+        "prompt_size_xyz": [
+          2.5,
+          10.0,
+          5.0
+        ],
+        "trigger_yaw_degrees": 0.0,
+        "destination": "AREA_13_02",
+        "spawn_xyz": [
+          104.3,
+          -6.2,
+          103.8
+        ],
+        "spawn_yaw_degrees": -45.0
+      },
+      {
+        "trigger_xyz": [
+          122.5,
+          19.6,
+          129.0
+        ],
+        "trigger_size_xyz": [
+          2.0,
+          10.0,
+          2.0
+        ],
+        "prompt_size_xyz": [
+          2.5,
+          10.0,
+          2.5
+        ],
+        "trigger_yaw_degrees": 0.0,
+        "destination": "AREA_13_04",
+        "spawn_xyz": [
+          99.7,
+          20.0,
+          131.6
+        ],
+        "spawn_yaw_degrees": -180.0
+      }
+    ],
+    "gathering_pool": [
+      {
+        "source_item_id": 13,
+        "weight": 50
+      },
+      {
+        "source_item_id": 154,
+        "weight": 30
+      },
+      {
+        "source_item_id": 99,
+        "weight": 15
+      },
+      {
+        "source_item_id": 100,
+        "weight": 5
+      }
+    ]
+  },
+  "AREA_13_04": {
+    "display_name": "Fallen City - Interior 2",
+    "alternate_display_name": "Fallen Garden(Floating City Core) 4",
+    "default_spawn_xyz": [
+      100.5,
+      20.0,
+      128.5
+    ],
+    "music": "DISC:Sound/BGM/fm_last01.kvs",
+    "transitions": [
+      {
+        "trigger_xyz": [
+          100.0,
+          20.0,
+          135.5
+        ],
+        "trigger_size_xyz": [
+          3.0,
+          10.0,
+          2.0
+        ],
+        "prompt_size_xyz": [
+          3.5,
+          10.0,
+          2.5
+        ],
+        "trigger_yaw_degrees": 0.0,
+        "destination": "AREA_13_03",
+        "spawn_xyz": [
+          122.4,
+          16.8,
+          119.3
+        ],
+        "spawn_yaw_degrees": 180.0
+      },
+      {
+        "trigger_xyz": [
+          129.9,
+          40.5,
+          119.4
+        ],
+        "trigger_size_xyz": [
+          3.0,
+          10.0,
+          2.0
+        ],
+        "prompt_size_xyz": [
+          3.0,
+          10.0,
+          2.5
+        ],
+        "trigger_yaw_degrees": 0.0,
+        "destination": "AREA_13_05",
+        "spawn_xyz": [
+          118.0,
+          23.0,
+          99.0
+        ],
+        "spawn_yaw_degrees": 90.0
+      }
+    ],
+    "gathering_pool": [
+      {
+        "source_item_id": 104,
+        "weight": 50
+      },
+      {
+        "source_item_id": 154,
+        "weight": 30
+      },
+      {
+        "source_item_id": 107,
+        "weight": 15
+      },
+      {
+        "source_item_id": 83,
+        "weight": 5
+      }
+    ]
+  },
+  "AREA_13_05": {
+    "display_name": "Fallen City - Core",
+    "alternate_display_name": "Fallen Garden(Floating City Core) 5",
+    "default_spawn_xyz": [
+      125.0,
+      23.0,
+      99.0
+    ],
+    "music": "DISC:Sound/BGM/fm_last01.kvs",
+    "transitions": [
+      {
+        "trigger_xyz": [
+          115.0,
+          23.0,
+          99.3
+        ],
+        "trigger_size_xyz": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "prompt_size_xyz": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "trigger_yaw_degrees": 0.0,
+        "destination": "AREA_13_04",
+        "spawn_xyz": [
+          127.4,
+          40.5,
+          117.0
+        ],
+        "spawn_yaw_degrees": -135.0
+      }
+    ],
+    "gathering_pool": [
+      {
+        "source_item_id": 106,
+        "weight": 50
+      },
+      {
+        "source_item_id": 82,
+        "weight": 30
+      },
+      {
+        "source_item_id": 108,
+        "weight": 15
+      },
+      {
+        "source_item_id": 83,
+        "weight": 5
+      }
+    ]
+  }
+}
