@@ -1,4 +1,0 @@
-[ModLoader] Scanning S:\steamapps\common\Atelier Sophie DX\Mods\
-[ModLoader] Loaded mod: PlayableLogy.dll (base=00006ffff94d0000)
-[ModLoader]   ModPostLoad() complete for PlayableLogy.dll
-[ModLoader] Calling ModOnGameReady() for mod #0

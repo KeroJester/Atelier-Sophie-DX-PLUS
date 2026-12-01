@@ -1,0 +1,15 @@
+# Local game diagnostics and scan output
+/*.log
+/dump_*.bin
+/PlayableLogy_battle_tables.csv
+/BattleTableFunctions/
+
+# Local saves and test backups
+/PlayableLogy/Saves/
+/.dusk-test-backup/
+/PlayableLogy/FlameuStage/PlayableLogy-before-probe.*
+
+# Generated preview assets and Python bytecode
+/PlayableLogy/FlameuStage/sophie_attack_previews/
+__pycache__/
+*.py[cod]
