@@ -7,11 +7,13 @@
 //   nameplate/timecard/cut-in XMLs in PACK01.PAK at load time.
 
 #include <windows.h>
+#include <tlhelp32.h>
 #include "BattleTablePreflight.h"
 #include "BattleTableActivation.h"
 #include <algorithm>
 #include <atomic>
 #include <cctype>
+#include <cmath>
 #include <cstdarg>
 #include <cstdint>
 #include <cstdio>
@@ -56,6 +58,7 @@ static const SlotInfo kSlots[] = {
 static SlotInfo g_slot = kSlots[3]; // Default: JULIO (index 4)
 static bool g_enabled = true;
 static bool g_slot10Mode = true;    // True 10th party member mode (PARTY_LOGIX = 9)
+static bool g_logyGrowthEnabled = true;
 static bool g_autoRecruit = true;   // Auto-recruit Logy into 10th slot when save loads
 static bool g_battleTableScan = false;
 static bool g_dumpDecryptedText = false;  // Diagnostic: write the decrypted .text to Mods\SophieText.bin
@@ -104,6 +107,7 @@ static void LoadConfig() {
     std::wstring iniPath = g_exeDir + L"Mods\\PlayableLogy.ini";
     int en = GetPrivateProfileIntW(L"PlayableLogy", L"Enabled", 1, iniPath.c_str());
     g_enabled = (en != 0);
+    g_logyGrowthEnabled = GetPrivateProfileIntW(L"PlayableLogy", L"LogyGrowth", 1, iniPath.c_str()) != 0;
     g_autoRecruit = (GetPrivateProfileIntW(L"PlayableLogy", L"AutoRecruit", 1, iniPath.c_str()) != 0);
     g_diagScan = (GetPrivateProfileIntW(L"PlayableLogy", L"DiagScan", 0, iniPath.c_str()) != 0);
     g_battleTableScan = (GetPrivateProfileIntW(L"PlayableLogy", L"BattleTableScan", 0, iniPath.c_str()) != 0);
@@ -2029,20 +2033,29 @@ static const char* __fastcall Hook_GetSkillName(int skillId) {
     return g_origGetSkillName(skillId);
 }
 
-static uint32_t Hook_GetLevelStat(int id, int lv, int stat) {
-    if (static_cast<unsigned>(lv) > 99 || static_cast<unsigned>(stat - 3) > 7) return 0;
-    auto tbl = reinterpret_cast<const uint32_t*>(g_exeBase + 0x00e721d0);
+static uint32_t Hook_GetLevelStat(int id, int level, int stat) {
+    if (level < 1 || level > 99 || stat < 3 || stat > 10) return 0;
+    const auto* table = reinterpret_cast<const uint32_t*>(g_exeBase + 0x00e721d0);
+    const auto readStat = [&](int partyId, int atLevel) {
+        return table[(partyId * 100 + atLevel - 1) * 8 + stat - 3];
+    };
     if (id == 9) {
-        // Blend Julio (4, frontline) and Leon (8, agile alchemist) for Logy's authentic stats!
-        size_t idx4 = (static_cast<size_t>(4) * 100 + static_cast<size_t>(lv - 1)) * 8 + static_cast<size_t>(stat - 3);
-        size_t idx8 = (static_cast<size_t>(8) * 100 + static_cast<size_t>(lv - 1)) * 8 + static_cast<size_t>(stat - 3);
-        return (tbl[idx4] + tbl[idx8] + 1) / 2;
+        const uint32_t startingStats[] = {
+            g_logyInitInfo.hp, g_logyInitInfo.mp, g_logyInitInfo.lp, g_logyInitInfo.atk,
+            g_logyInitInfo.def, g_logyInitInfo.spd, g_logyInitInfo.dmgMin, g_logyInitInfo.dmgMax
+        };
+        // Follow Julio more closely for frontline stats, with Leon contributing
+        // equally to the other gains. Anchor the curve to Logy's recruitment stats.
+        const int julioWeight = (stat == 3 || stat == 6 || stat == 7) ? 3 : 2;
+        const auto growthAt = [&](int atLevel) {
+            return static_cast<int>((julioWeight * readStat(4, atLevel) +
+                (4 - julioWeight) * readStat(8, atLevel) + 2) / 4);
+        };
+        const int value = static_cast<int>(startingStats[stat - 3]) +
+            growthAt(level) - growthAt(g_logyInitInfo.initLv);
+        return static_cast<uint32_t>(std::max(1, value));
     }
-    if (static_cast<unsigned>(id) <= 8) {
-        size_t idx = (static_cast<size_t>(id) * 100 + static_cast<size_t>(lv - 1)) * 8 + static_cast<size_t>(stat - 3);
-        return tbl[idx];
-    }
-    return 0;
+    return static_cast<unsigned>(id) <= 8 ? readStat(id, level) : 0;
 }
 
 using PFN_InitPartyMemberData = void(*)(int id, void* dst);
@@ -2084,28 +2097,31 @@ static void Hook_InitPartyMemberData(int id, void* dst) {
 // Isolated Lv 20+ Growth State for Logy (PARTY_LOGIX = 9):
 // - g_logyGrowPtsPair: { int16_t spent, int16_t available } (mirrors 0x0119c8c8 + id*4)
 // - g_logyGrowExp:     0..2499 toward next Growth Point (mirrors 0x0119ccb0 + id*2)
-// - g_logyGrowNodes:   cloned from Julio's 40 read-only GrowData nodes with nodeIndex = 500 + k
-//                      (inside unused slots 500..563 of 960-byte 0x0119c8f0!) and partyId = 9!
-static int16_t    g_logyGrowPtsPair[2] = { 0, 0 }; // [0]=spent/field2, [1]=available pts
+// - Logy's cloned nodes use IDs 500..563. Native rank and new-flag tables
+//   each hold 480 entries, so route Logy's IDs to mod-owned storage.
+static constexpr int16_t kStartingGrowPoints = 10;
+static int16_t g_logyGrowPtsPair[2] = {0, kStartingGrowPoints}; // [0]=spent, [1]=earned
 static int16_t    g_logyGrowExp        = 0;
 static constexpr int kLogyGrowNodeBaseIdx = 500;
 static constexpr int kLogyGrowNodeMax     = 64;
-alignas(16) static uint8_t g_logyGrowNodeStorage[kLogyGrowNodeMax][128] = {};
+static int8_t g_logyGrowLevels[kLogyGrowNodeMax] = {};
+static bool g_logyGrowViewed[kLogyGrowNodeMax] = {};
+static bool g_logyGrowStorageReady = false;
+alignas(16) static uint8_t g_logyGrowNodeStorage[kLogyGrowNodeMax][0x68] = {};
 static void*      g_logyGrowNodePtrs[kLogyGrowNodeMax] = {};
 static uintptr_t  g_logyGrowVec[3] = { 0, 0, 0 };
 static bool       g_logyGrowNodesInit = false;
 
 static void ResetLogyGrowState() {
     g_logyGrowPtsPair[0] = 0;
-    g_logyGrowPtsPair[1] = 0;
+    g_logyGrowPtsPair[1] = kStartingGrowPoints;
     g_logyGrowExp = 0;
-    if (g_exeBase) {
-        memset(reinterpret_cast<void*>(g_exeBase + 0x0119c8f0 + kLogyGrowNodeBaseIdx), 0, kLogyGrowNodeMax);
-    }
+    memset(g_logyGrowLevels, 0, sizeof(g_logyGrowLevels));
+    memset(g_logyGrowViewed, 0, sizeof(g_logyGrowViewed));
 }
 
 static void EnsureLogyGrowNodesCloned() {
-    if (g_logyGrowNodesInit || !g_exeBase) return;
+    if (g_logyGrowNodesInit || !g_logyGrowStorageReady) return;
     auto ppMgr = reinterpret_cast<uint8_t**>(g_exeBase + 0x0122d5e8);
     if (!*ppMgr) {
         using PFN_InitGrow = void(*)();
@@ -2119,14 +2135,17 @@ static void EnsureLogyGrowNodesCloned() {
     if (!first || last <= first) return;
     size_t count = static_cast<size_t>(last - first);
     if (count > kLogyGrowNodeMax) count = kLogyGrowNodeMax;
+    size_t nodes = 0;
     for (size_t i = 0; i < count; ++i) {
-        memcpy(g_logyGrowNodeStorage[i], first[i], 128);
+        memcpy(g_logyGrowNodeStorage[i], first[i], sizeof(g_logyGrowNodeStorage[i]));
         uint8_t* node = g_logyGrowNodeStorage[i];
         *reinterpret_cast<int32_t*>(node + 0x24) = kLogyGrowNodeBaseIdx + static_cast<int32_t>(i); // isolated nodeIndex
         *reinterpret_cast<int32_t*>(node + 0x28) = 9;                                              // partyId = Logy
         // Rename Skill Extend node display titles to Logy's upgraded skill names (all <=15 chars, inline SSO!)
         int32_t gtype = *reinterpret_cast<int32_t*>(node + 0x20);
         int32_t prm2  = *reinterpret_cast<int32_t*>(node + 0x34);
+        // Julio's level-99 event entries are reserved placeholders.
+        if (gtype == 5) continue;
         if (gtype == 3) {
             const char* rename = nullptr;
             if      (prm2 == 104) rename = "Blitz Blade+";
@@ -2141,20 +2160,20 @@ static void EnsureLogyGrowNodesCloned() {
                 *reinterpret_cast<uint64_t*>(node + 0x18) = 15;
             }
         }
-        g_logyGrowNodePtrs[i] = node;
+        g_logyGrowNodePtrs[nodes++] = node;
     }
     g_logyGrowVec[0] = reinterpret_cast<uintptr_t>(&g_logyGrowNodePtrs[0]);
-    g_logyGrowVec[1] = reinterpret_cast<uintptr_t>(&g_logyGrowNodePtrs[count]);
-    g_logyGrowVec[2] = reinterpret_cast<uintptr_t>(&g_logyGrowNodePtrs[count]);
+    g_logyGrowVec[1] = reinterpret_cast<uintptr_t>(&g_logyGrowNodePtrs[nodes]);
+    g_logyGrowVec[2] = reinterpret_cast<uintptr_t>(&g_logyGrowNodePtrs[nodes]);
     g_logyGrowNodesInit = true;
-    Log("[Slot10] Cloned %zu isolated Lv 20+ Growth Nodes for Logy (indices %d..%d)",
-        count, kLogyGrowNodeBaseIdx, kLogyGrowNodeBaseIdx + static_cast<int>(count) - 1);
+    Log("[Slot10] Cloned %zu isolated Lv 20+ Growth Nodes for Logy", nodes);
 }
 
 using PFN_AddGrowExp = void(*)(int partyId, int exp);
 static PFN_AddGrowExp g_origAddGrowExp = nullptr;
 static void Hook_AddGrowExp(int partyId, int exp) {
     if (partyId == 9) {
+        if (!g_logyGrowthEnabled) return;
         int total = static_cast<int>(g_logyGrowExp) + exp;
         int gained = total / 2500;
         g_logyGrowExp = static_cast<int16_t>(total - gained * 2500);
@@ -2167,6 +2186,7 @@ static void Hook_AddGrowExp(int partyId, int exp) {
 
 static void Hook_AddGrowPts(int partyId, int16_t delta) {
     if (partyId == 9) {
+        if (!g_logyGrowthEnabled) return;
         g_logyGrowPtsPair[1] = static_cast<int16_t>(g_logyGrowPtsPair[1] + delta);
         return;
     }
@@ -2177,6 +2197,7 @@ static void Hook_AddGrowPts(int partyId, int16_t delta) {
 
 static void Hook_AddGrowField2(int partyId, int16_t delta) {
     if (partyId == 9) {
+        if (!g_logyGrowthEnabled) return;
         g_logyGrowPtsPair[0] = static_cast<int16_t>(g_logyGrowPtsPair[0] + delta);
         return;
     }
@@ -2189,14 +2210,14 @@ using PFN_CheckSkillGrowState = int(*)(int partyId, int skillId);
 static PFN_CheckSkillGrowState g_origCheckSkillGrowState = nullptr;
 static int Hook_CheckSkillGrowState(int partyId, int skillId) {
     if (partyId == 9) {
+        if (!g_logyGrowthEnabled) return -1;
         EnsureLogyGrowNodesCloned();
-        auto levels = reinterpret_cast<const int8_t*>(g_exeBase + 0x0119c8f0);
         void** first = reinterpret_cast<void**>(g_logyGrowVec[0]);
         void** last  = reinterpret_cast<void**>(g_logyGrowVec[1]);
         for (void** it = first; it != last; ++it) {
             const uint8_t* node = static_cast<const uint8_t*>(*it);
             int32_t idx = *reinterpret_cast<const int32_t*>(node + 0x24);
-            if (levels[idx] == 0) continue;
+            if (g_logyGrowLevels[idx - kLogyGrowNodeBaseIdx] == 0) continue;
             int32_t type = *reinterpret_cast<const int32_t*>(node + 0x20);
             int32_t prm1 = *reinterpret_cast<const int32_t*>(node + 0x30);
             int32_t prm2 = *reinterpret_cast<const int32_t*>(node + 0x34);
@@ -2215,6 +2236,7 @@ static int Hook_CheckSkillGrowState(int partyId, int skillId) {
 
 static void Hook_UpdateGrowExp(int partyId) {
     if (partyId == 9) {
+        if (!g_logyGrowthEnabled) return;
         int v = g_logyGrowExp;
         int gained = v / 2500;
         g_logyGrowExp = static_cast<int16_t>(v - gained * 2500);
@@ -2231,7 +2253,7 @@ static void Hook_UpdateGrowExp(int partyId) {
 }
 
 static int Hook_GetGrowExp(int partyId) {
-    if (partyId == 9) return g_logyGrowExp;
+    if (partyId == 9) return g_logyGrowthEnabled ? g_logyGrowExp : 0;
     if (static_cast<unsigned>(partyId) > 8) return 0;
     return *reinterpret_cast<const int16_t*>(g_exeBase + 0x0119ccb0 + static_cast<ptrdiff_t>(partyId) * 2);
 }
@@ -2251,8 +2273,9 @@ static void* Hook_GetGrowNodeVec(int partyId) {
 }
 
 static void* Hook_GetGrowPtsPtr(int partyId) {
-    if (partyId == 9) return g_logyGrowPtsPair;
-    if (static_cast<unsigned>(partyId) > 8) return g_logyGrowPtsPair;
+    static int16_t unavailablePoints[2] = {};
+    if (partyId == 9 && g_logyGrowthEnabled) return g_logyGrowPtsPair;
+    if (static_cast<unsigned>(partyId) > 8) return unavailablePoints;
     return reinterpret_cast<void*>(g_exeBase + 0x0119c8c8 + static_cast<ptrdiff_t>(partyId) * 4);
 }
 
@@ -2271,6 +2294,129 @@ static void* GetPartyMemberPtr(int partyId) {
 
 static void* Hook_GetPartyMemberById(int partyId) {
     return GetPartyMemberPtr(partyId);
+}
+
+static bool IsLogyGrowNode(int index) {
+    return index >= kLogyGrowNodeBaseIdx && index < kLogyGrowNodeBaseIdx + kLogyGrowNodeMax;
+}
+
+static int __fastcall Hook_GetGrowRank(int index) {
+    if (IsLogyGrowNode(index)) return g_logyGrowLevels[index - kLogyGrowNodeBaseIdx];
+    if (static_cast<unsigned>(index) >= 480) return 0;
+    return reinterpret_cast<const int8_t*>(g_exeBase + 0x0119c8f0)[index];
+}
+
+static void __fastcall Hook_SetGrowRank(int index, int8_t rank) {
+    if (IsLogyGrowNode(index)) g_logyGrowLevels[index - kLogyGrowNodeBaseIdx] = rank;
+    else if (static_cast<unsigned>(index) < 480)
+        reinterpret_cast<int8_t*>(g_exeBase + 0x0119c8f0)[index] = rank;
+}
+
+static bool __fastcall Hook_IsGrowNodeNew(int index) {
+    if (IsLogyGrowNode(index)) return !g_logyGrowViewed[index - kLogyGrowNodeBaseIdx];
+    return static_cast<unsigned>(index) < 480 &&
+        reinterpret_cast<const int8_t*>(g_exeBase + 0x0119cad0)[index] <= 0;
+}
+
+static void __fastcall Hook_SetGrowNodeNew(int index, bool isNew) {
+    if (IsLogyGrowNode(index)) g_logyGrowViewed[index - kLogyGrowNodeBaseIdx] = !isNew;
+    else if (static_cast<unsigned>(index) < 480)
+        reinterpret_cast<int8_t*>(g_exeBase + 0x0119cad0)[index] = !isNew;
+}
+
+using GrowNodeAction = bool(__fastcall*)(const uint8_t*);
+static GrowNodeAction g_origBuyGrowNode = nullptr;
+static GrowNodeAction g_origApplyGrowNode = nullptr;
+static GrowNodeAction g_origRemoveGrowNode = nullptr;
+
+static int GrowNodeField(const uint8_t* node, size_t offset) {
+    int32_t value;
+    memcpy(&value, node + offset, sizeof(value));
+    return value;
+}
+
+static bool HasLogyGrowPoints(const uint8_t* node) {
+    return g_logyGrowthEnabled &&
+        g_logyGrowPtsPair[1] - g_logyGrowPtsPair[0] >= GrowNodeField(node, 0x38);
+}
+
+static void ChangeLogyGrowEffect(const uint8_t* node, int direction) {
+    using AddParam = void(__fastcall*)(void*, int, int);
+    using RefreshMember = void(__fastcall*)(void*);
+    auto addParam = reinterpret_cast<AddParam>(g_exeBase + 0x002d31a0);
+    auto refresh = reinterpret_cast<RefreshMember>(g_exeBase + 0x002d3260);
+    const int param = GrowNodeField(node, 0x30);
+    switch (GrowNodeField(node, 0x20)) {
+        case 0:
+            addParam(g_logyMember, param + 0x23, direction * GrowNodeField(node, 0x34));
+            refresh(g_logyMember);
+            break;
+        case 1:
+            for (int stat = 0x29; stat <= 0x2b; ++stat) {
+                addParam(g_logyMember, stat, direction * param);
+            }
+            refresh(g_logyMember);
+            break;
+    }
+}
+
+static bool __fastcall Hook_BuyGrowNode(const uint8_t* node) {
+    const int index = GrowNodeField(node, 0x24);
+    if (!IsLogyGrowNode(index)) return g_origBuyGrowNode(node);
+    const int rank = Hook_GetGrowRank(index);
+    if (!HasLogyGrowPoints(node) || rank >= GrowNodeField(node, 0x3c)) return false;
+    ChangeLogyGrowEffect(node, 1);
+    Hook_SetGrowRank(index, static_cast<int8_t>(rank + 1));
+    Hook_AddGrowField2(9, static_cast<int16_t>(GrowNodeField(node, 0x38)));
+    reinterpret_cast<void(__fastcall*)(void*)>(g_exeBase + 0x002d3260)(g_logyMember);
+    return true;
+}
+
+static bool __fastcall Hook_ApplyGrowNode(const uint8_t* node) {
+    const int index = GrowNodeField(node, 0x24);
+    if (!IsLogyGrowNode(index)) return g_origApplyGrowNode(node);
+    const int rank = Hook_GetGrowRank(index);
+    if (rank >= GrowNodeField(node, 0x3c)) return false;
+    ChangeLogyGrowEffect(node, 1);
+    Hook_SetGrowRank(index, static_cast<int8_t>(rank + 1));
+    return true;
+}
+
+static bool __fastcall Hook_RemoveGrowNode(const uint8_t* node) {
+    const int index = GrowNodeField(node, 0x24);
+    if (!IsLogyGrowNode(index)) return g_origRemoveGrowNode(node);
+    const int rank = Hook_GetGrowRank(index);
+    if (rank <= 0) return false;
+    ChangeLogyGrowEffect(node, -1);
+    Hook_SetGrowRank(index, static_cast<int8_t>(rank - 1));
+    return true;
+}
+
+static bool __fastcall Hook_CanAffordGrowNode(const uint8_t* node) {
+    const int partyId = GrowNodeField(node, 0x28);
+    if (partyId == 9) return HasLogyGrowPoints(node);
+    if (static_cast<unsigned>(partyId) > 8) return false;
+    const auto* points = static_cast<const int16_t*>(Hook_GetGrowPtsPtr(partyId));
+    return points[1] - points[0] >= GrowNodeField(node, 0x38);
+}
+
+static void InstallLogyGrowStorage() {
+    g_origBuyGrowNode = reinterpret_cast<GrowNodeAction>(
+        InstallDetour(0x003f9b40, reinterpret_cast<void*>(&Hook_BuyGrowNode), 15, "GrowMgr::BuyNode"));
+    g_origApplyGrowNode = reinterpret_cast<GrowNodeAction>(
+        InstallDetour(0x003f9cf0, reinterpret_cast<void*>(&Hook_ApplyGrowNode), 15, "GrowMgr::ApplyNode"));
+    g_origRemoveGrowNode = reinterpret_cast<GrowNodeAction>(
+        InstallDetour(0x003f99e0, reinterpret_cast<void*>(&Hook_RemoveGrowNode), 15, "GrowMgr::RemoveNode"));
+    if (!g_origBuyGrowNode || !g_origApplyGrowNode || !g_origRemoveGrowNode) {
+        Log("[Slot10] Logy's growth storage hooks could not be installed");
+        return;
+    }
+    WriteAbsJmp(0x003f9970, reinterpret_cast<void*>(&Hook_GetGrowRank), "GrowMgr::GetNodeRank");
+    WriteAbsJmp(0x003f9f20, reinterpret_cast<void*>(&Hook_SetGrowRank), "GrowMgr::SetNodeRank");
+    WriteAbsJmp(0x003f9f00, reinterpret_cast<void*>(&Hook_IsGrowNodeNew), "GrowMgr::IsNodeNew");
+    WriteAbsJmp(0x003f9f70, reinterpret_cast<void*>(&Hook_SetGrowNodeNew), "GrowMgr::SetNodeNew");
+    WriteAbsJmp(0x003f9e40, reinterpret_cast<void*>(&Hook_CanAffordGrowNode), "GrowMgr::CanAffordNode");
+    g_logyGrowStorageReady = true;
 }
 
 static void Hook_FillActiveBattlePartyPtrs(void** out4) {
@@ -2467,9 +2613,9 @@ struct LogySidecarData {
     int32_t  activeSlot;     // -1 if reserve, 0..3 if in active[4]
     uint32_t growPts;        // packed g_logyGrowPtsPair[2] (spent | avail<<16)
     int32_t  growExp;        // g_logyGrowExp (was reserved[0])
-    uint32_t reserved[2];    // 0
+    uint64_t growViewed;    // Viewed-node bitset, zero in older sidecars
     uint8_t  member[0x3d0];  // exact g_logyMember[0x3d0] snapshot
-    int8_t   growLevels[64]; // v2: Logy's purchased GrowNode levels (0x119c8f0[500..563])
+    int8_t   growLevels[kLogyGrowNodeMax]; // v2: Logy's purchased GrowNode levels
 };
 #pragma pack(pop)
 static constexpr size_t kSidecarV1Size = offsetof(LogySidecarData, growLevels);
@@ -2517,6 +2663,10 @@ static void CaptureSidecarSnapshot(LogySidecarData& out) {
     out.activeSlot = -1;
     memcpy(&out.growPts, g_logyGrowPtsPair, sizeof(out.growPts));
     out.growExp = g_logyGrowExp;
+    memcpy(out.growLevels, g_logyGrowLevels, sizeof(out.growLevels));
+    for (size_t i = 0; i < std::size(g_logyGrowViewed); ++i) {
+        if (g_logyGrowViewed[i]) out.growViewed |= uint64_t{1} << i;
+    }
     if (g_exeBase) {
         auto joined = reinterpret_cast<const int32_t*>(g_exeBase + 0x0118d2b8);
         auto active = reinterpret_cast<const int32_t*>(g_exeBase + 0x0118d2e8);
@@ -2526,7 +2676,6 @@ static void CaptureSidecarSnapshot(LogySidecarData& out) {
         for (int i = 0; i < 4; ++i) {
             if (active[i] == 9) { out.activeSlot = i; break; }
         }
-        memcpy(out.growLevels, reinterpret_cast<const void*>(g_exeBase + 0x0119c8f0 + kLogyGrowNodeBaseIdx), sizeof(out.growLevels));
     }
     memcpy(out.member, g_logyMember, sizeof(g_logyMember));
 }
@@ -2622,13 +2771,15 @@ static void ApplySidecarLoad(const std::string& slotStem) {
     memcpy(g_logyMember, data.member, sizeof(g_logyMember));
     memcpy(g_logyGrowPtsPair, &data.growPts, sizeof(g_logyGrowPtsPair));
     g_logyGrowExp = validV2 ? static_cast<int16_t>(data.growExp) : 0;
-    if (g_exeBase) {
-        if (validV2) {
-            memcpy(reinterpret_cast<void*>(g_exeBase + 0x0119c8f0 + kLogyGrowNodeBaseIdx), data.growLevels, sizeof(data.growLevels));
-        } else {
-            memset(reinterpret_cast<void*>(g_exeBase + 0x0119c8f0 + kLogyGrowNodeBaseIdx), 0, sizeof(data.growLevels));
-        }
+    memcpy(g_logyGrowLevels, data.growLevels, sizeof(g_logyGrowLevels));
+    for (size_t i = 0; i < std::size(g_logyGrowViewed); ++i) {
+        g_logyGrowViewed[i] = (data.growViewed & (uint64_t{1} << i)) != 0;
     }
+    // Use the same recalculation as a level-up so equipped and purchased bonuses
+    // are included when an existing save picks up the base curve.
+    EnsureRamItemDataPatched();
+    using RecalculatePartyStats = void(__fastcall*)(void*);
+    reinterpret_cast<RecalculatePartyStats>(g_exeBase + 0x002d6190)(g_logyMember);
     g_needsFreshInit = false;
     g_pendingRestoreActiveSlot = (data.activeSlot >= 0 && data.activeSlot < 4) ? data.activeSlot : -1;
     Log("[Sidecar] Loaded Logy v%u from %s.logy.bin (lv=%u exp=%u hp=%u wepId=%d growPts=%d growExp=%d activeSlot=%d)",
@@ -2900,57 +3051,191 @@ static LONG WINAPI CrashVehHandler(EXCEPTION_POINTERS* ep) {
 
 static DWORD g_mainThreadId = 0;
 
+static int ReadLegacyExpField(uintptr_t rva) {
+    auto& value = *reinterpret_cast<int32_t*>(g_exeBase + rva);
+    if (value == 0x01010101) {
+        value = 0;
+        Log("[EXP] Cleared legacy growth flags from field 0x%08llx",
+            static_cast<unsigned long long>(rva));
+    }
+    return value;
+}
+
+static int __fastcall Hook_GetPendingAlchemyExp() {
+    return ReadLegacyExpField(0x0119ccc8);
+}
+
+static int __fastcall Hook_GetGameBonus(int id) {
+    const uintptr_t rva = 0x0119ccd0 + static_cast<ptrdiff_t>(id) * sizeof(int32_t);
+    if (id == 1 || id == 3) return ReadLegacyExpField(rva);
+    return *reinterpret_cast<const int32_t*>(g_exeBase + rva);
+}
+
+using PartyAddExp = void(__fastcall*)(void*, int);
+static PartyAddExp g_origPartyAddExp = nullptr;
+
+static void __fastcall Hook_PartyAddExp(void* member, int award) {
+    const auto caller = reinterpret_cast<uintptr_t>(__builtin_return_address(0));
+    if (caller != g_exeBase + 0x00374dbb && caller != g_exeBase + 0x00374e81) {
+        g_origPartyAddExp(member, award);
+        return;
+    }
+    const auto* memberData = static_cast<const int32_t*>(member);
+    const int partyId = memberData[0];
+    const int before = memberData[2];
+    const int growthBefore = g_logyGrowExp;
+    const int pointsBefore = g_logyGrowPtsPair[1] - g_logyGrowPtsPair[0];
+    g_origPartyAddExp(member, award);
+    if (partyId == 9) {
+        Log("[Logy Growth] enabled=%d progress=%d->%d points=%d->%d",
+            g_logyGrowthEnabled, growthBefore, g_logyGrowExp, pointsBefore,
+            g_logyGrowPtsPair[1] - g_logyGrowPtsPair[0]);
+    }
+    const auto* modifiers = reinterpret_cast<const int32_t*>(g_exeBase + 0x0119ccd0);
+    Log("[Battle EXP] party=%d award=%d before=%d after=%d battleModifier=%d alchemyModifier=%d",
+        partyId, award, before, memberData[2], modifiers[1], modifiers[3]);
+}
+
+static void InstallBattleExpTrace() {
+    constexpr uint32_t rva = 0x002d3060;
+    constexpr uint8_t signature[] = {
+        0x48, 0x89, 0x5c, 0x24, 0x08, 0x57, 0x48, 0x83,
+        0xec, 0x20, 0x01, 0x51, 0x08, 0x48, 0x8b, 0xd9
+    };
+    if (memcmp(reinterpret_cast<const void*>(g_exeBase + rva), signature, sizeof(signature)) == 0) {
+        g_origPartyAddExp = reinterpret_cast<PartyAddExp>(
+            InstallDetour(rva, reinterpret_cast<void*>(&Hook_PartyAddExp), sizeof(signature), "PartyMember::AddExp trace"));
+    }
+}
+
+using MixResultUpdate = bool(__fastcall*)(void*, float);
+static MixResultUpdate g_origMixResultUpdate = nullptr;
+static MixResultUpdate g_origTutorialMixResultUpdate = nullptr;
+
+static bool TraceMixResultUpdate(void* self, float delta, MixResultUpdate update,
+                                 size_t stateOffset, const char* mode) {
+    const auto* state = static_cast<const uint8_t*>(self) + stateOffset;
+    const bool result = update(self, delta);
+    int32_t step = 0;
+    uint32_t frames = 0;
+    int32_t nextStep = 0;
+    memcpy(&step, state, sizeof(step));
+    memcpy(&frames, state + 4, sizeof(frames));
+    memcpy(&nextStep, state + 12, sizeof(nextStep));
+    if (frames % 300 == 0 || !result) {
+        Log("[Synthesis] %s result step=%d next=%d frames=%u update=%d",
+            mode, step, nextStep, frames, result);
+        if (stateOffset == 0x70 && (step == 0 || step == 1)) {
+            const auto* bytes = static_cast<const uint8_t*>(self);
+            int32_t earned = 0;
+            int32_t counted = 0;
+            memcpy(&earned, bytes + 0x38, sizeof(earned));
+            memcpy(&counted, bytes + 0x3c, sizeof(counted));
+            const auto totalExp = *reinterpret_cast<const int32_t*>(g_exeBase + 0x0119cf18);
+            const auto level = *reinterpret_cast<const int32_t*>(g_exeBase + 0x0119cf10);
+            Log("[Synthesis] Alchemy EXP counted=%d earned=%d total=%d level=%d",
+                counted, earned, totalExp, level);
+        }
+    }
+    return result;
+}
+
+static bool __fastcall Hook_MixResultUpdate(void* self, float delta) {
+    return TraceMixResultUpdate(self, delta, g_origMixResultUpdate, 0x70, "Normal");
+}
+
+static bool __fastcall Hook_TutorialMixResultUpdate(void* self, float delta) {
+    return TraceMixResultUpdate(self, delta, g_origTutorialMixResultUpdate, 0x710, "Tutorial");
+}
+
+static void InstallMixResultTrace() {
+    constexpr size_t updateSlot = 5;
+    constexpr uint32_t resultTable = 0x00a092e8;
+    constexpr uint32_t tutorialResultTable = 0x008b9df8;
+    const auto* normal = reinterpret_cast<const uintptr_t*>(g_exeBase + resultTable);
+    const auto* tutorial = reinterpret_cast<const uintptr_t*>(g_exeBase + tutorialResultTable);
+    if (normal[updateSlot] == g_exeBase + 0x002c4a10) {
+        PatchVtableSlot(resultTable, updateSlot, reinterpret_cast<void*>(&Hook_MixResultUpdate),
+                        reinterpret_cast<void**>(&g_origMixResultUpdate), "MixStateResult::Update");
+    }
+    if (tutorial[updateSlot] == g_exeBase + 0x000dbf10) {
+        PatchVtableSlot(tutorialResultTable, updateSlot, reinterpret_cast<void*>(&Hook_TutorialMixResultUpdate),
+                        reinterpret_cast<void**>(&g_origTutorialMixResultUpdate), "MixStateTResult::Update");
+    }
+}
+
 static void DumpHangSnapshot() {
     std::wstring hangPath = g_exeDir + L"Mods\\PlayableLogy_hang.log";
     FILE* hf = _wfopen(hangPath.c_str(), L"w");
     if (!hf) return;
 
-    HANDLE hThread = OpenThread(THREAD_SUSPEND_RESUME | THREAD_GET_CONTEXT, FALSE, g_mainThreadId);
-    if (hThread) {
-        if (SuspendThread(hThread) != (DWORD)-1) {
-            CONTEXT ctx = {};
-            ctx.ContextFlags = CONTEXT_FULL;
-            if (GetThreadContext(hThread, &ctx)) {
-                uintptr_t rip = ctx.Rip;
-                uintptr_t rva = (rip >= g_exeBase && rip < g_exeBase + 0x1400000) ? (rip - g_exeBase) : 0;
-                fprintf(hf, "MAIN THREAD (%lu) RIP=0x%llx (RVA=0x%08llx)\n",
-                        (unsigned long)g_mainThreadId, (unsigned long long)rip, (unsigned long long)rva);
-                fprintf(hf, "RAX=0x%llx RBX=0x%llx RCX=0x%llx RDX=0x%llx RSI=0x%llx RDI=0x%llx\n",
-                        (unsigned long long)ctx.Rax, (unsigned long long)ctx.Rbx,
-                        (unsigned long long)ctx.Rcx, (unsigned long long)ctx.Rdx,
-                        (unsigned long long)ctx.Rsi, (unsigned long long)ctx.Rdi);
-                if (rva >= 0x1000 && rva < 0x804000) {
-                    DWORD64 ib = 0;
-                    PRUNTIME_FUNCTION rf = RtlLookupFunctionEntry(rip, &ib, nullptr);
-                    fprintf(hf, "FUNC: 0x%08lx..0x%08lx\n",
-                            rf ? (unsigned long)rf->BeginAddress : 0UL,
-                            rf ? (unsigned long)rf->EndAddress : 0UL);
-                    uintptr_t start = (rip > g_exeBase + 0x1020) ? (rip - 32) : rip;
-                    fprintf(hf, "BYTES @ RVA 0x%08llx: ", (unsigned long long)(start - g_exeBase));
-                    const uint8_t* p = reinterpret_cast<const uint8_t*>(start);
-                    for (int i = 0; i < 96; ++i) fprintf(hf, "%02x", p[i]);
-                    fprintf(hf, "\n");
-                }
-                fprintf(hf, "STACK RET RVAS:\n");
-                auto* sp = reinterpret_cast<const uint64_t*>(ctx.Rsp);
-                int found = 0;
-                for (int i = 0; i < 160 && found < 24; ++i) {
-                    uint64_t v = sp[i];
-                    if (v >= g_exeBase + 0x1000 && v < g_exeBase + 0x804000) {
-                        DWORD64 ib = 0;
-                        PRUNTIME_FUNCTION rf = RtlLookupFunctionEntry(v, &ib, nullptr);
-                        fprintf(hf, "  [rsp+0x%03x] RVA=0x%08llx (func 0x%08lx..0x%08lx)\n",
-                                i * 8, (unsigned long long)(v - g_exeBase),
-                                rf ? (unsigned long)rf->BeginAddress : 0UL,
-                                rf ? (unsigned long)rf->EndAddress : 0UL);
-                        ++found;
-                    }
+    HANDLE threads = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+    if (threads == INVALID_HANDLE_VALUE) {
+        fprintf(hf, "Thread enumeration failed: %lu\n", (unsigned long)GetLastError());
+        fclose(hf);
+        return;
+    }
+
+    constexpr uintptr_t codeStart = 0x1000;
+    constexpr uintptr_t codeEnd = 0x804000;
+    const DWORD processId = GetCurrentProcessId();
+    const DWORD snapshotThreadId = GetCurrentThreadId();
+    THREADENTRY32 entry = {};
+    entry.dwSize = sizeof(entry);
+    for (BOOL more = Thread32First(threads, &entry); more;
+         more = Thread32Next(threads, &entry)) {
+        if (entry.th32OwnerProcessID != processId || entry.th32ThreadID == snapshotThreadId)
+            continue;
+
+        HANDLE thread = OpenThread(THREAD_SUSPEND_RESUME | THREAD_GET_CONTEXT, FALSE, entry.th32ThreadID);
+        if (!thread) continue;
+        CONTEXT context = {};
+        context.ContextFlags = CONTEXT_FULL;
+        uintptr_t stack[2048];
+        SIZE_T bytesRead = 0;
+        bool captured = false;
+        if (SuspendThread(thread) != (DWORD)-1) {
+            captured = GetThreadContext(thread, &context) != FALSE;
+            if (captured) {
+                MEMORY_BASIC_INFORMATION region = {};
+                auto* stackStart = reinterpret_cast<const void*>(context.Rsp);
+                if (VirtualQuery(stackStart, &region, sizeof(region)) && region.State == MEM_COMMIT &&
+                    !(region.Protect & (PAGE_NOACCESS | PAGE_GUARD))) {
+                    const auto regionEnd = reinterpret_cast<uintptr_t>(region.BaseAddress) + region.RegionSize;
+                    const auto bytes = std::min<SIZE_T>(sizeof(stack), regionEnd - context.Rsp);
+                    ReadProcessMemory(GetCurrentProcess(), stackStart, stack, bytes, &bytesRead);
                 }
             }
-            ResumeThread(hThread);
+            ResumeThread(thread);
         }
-        CloseHandle(hThread);
+        CloseHandle(thread);
+        if (!captured) continue;
+
+        const uintptr_t rip = context.Rip;
+        const uintptr_t rva = rip >= g_exeBase + codeStart && rip < g_exeBase + codeEnd
+            ? rip - g_exeBase : 0;
+        fprintf(hf, "\nTHREAD %lu%s RIP=0x%llx (RVA=0x%08llx) RSP=0x%llx\n",
+                (unsigned long)entry.th32ThreadID, entry.th32ThreadID == g_mainThreadId ? " (mod init)" : "",
+                (unsigned long long)rip, (unsigned long long)rva, (unsigned long long)context.Rsp);
+        fprintf(hf, "RAX=0x%llx RBX=0x%llx RCX=0x%llx RDX=0x%llx RSI=0x%llx RDI=0x%llx\n",
+                (unsigned long long)context.Rax, (unsigned long long)context.Rbx,
+                (unsigned long long)context.Rcx, (unsigned long long)context.Rdx,
+                (unsigned long long)context.Rsi, (unsigned long long)context.Rdi);
+        fprintf(hf, "POSSIBLE GAME RETURN ADDRESSES:\n");
+        int found = 0;
+        for (size_t i = 0; i < bytesRead / sizeof(stack[0]) && found < 32; ++i) {
+            const uintptr_t address = stack[i];
+            if (address < g_exeBase + codeStart || address >= g_exeBase + codeEnd) continue;
+            DWORD64 imageBase = 0;
+            const auto* function = RtlLookupFunctionEntry(address, &imageBase, nullptr);
+            fprintf(hf, "  [rsp+0x%03zx] RVA=0x%08llx (func 0x%08lx..0x%08lx)\n",
+                    i * sizeof(stack[0]), (unsigned long long)(address - g_exeBase),
+                    function ? (unsigned long)function->BeginAddress : 0UL,
+                    function ? (unsigned long)function->EndAddress : 0UL);
+            ++found;
+        }
     }
+    CloseHandle(threads);
     fclose(hf);
     Log("[Slot10] F10 Hang Snapshot saved -> Mods\\PlayableLogy_hang.log");
 }
@@ -4029,6 +4314,44 @@ static int32_t __fastcall Hook_GetBattleSkillVoice(int32_t charaIdx, int32_t slo
     return vid;
 }
 
+using NativeCharaPoseUpdate = void(__fastcall*)(uint8_t*);
+static NativeCharaPoseUpdate g_origCharaPoseUpdate = nullptr;
+
+static void __fastcall Hook_CharaPoseUpdate(uint8_t* model) {
+    const bool logyPose = *reinterpret_cast<const uint32_t*>(model + 0x83c) == 9 &&
+        *reinterpret_cast<const uint32_t*>(model + 0x844) == 24 && model[0x5a9] != 0;
+    g_origCharaPoseUpdate(model);
+    if (!logyPose || model[0x5a9] != 0 ||
+        !*reinterpret_cast<const void* const*>(model + 0x550)) return;
+
+    static std::atomic<unsigned> sampleCount{0};
+    const unsigned sample = sampleCount.fetch_add(1, std::memory_order_relaxed);
+    if (sample > 1200 || sample % 12 != 0) return;
+
+    using ReadBoneMatrix = const float*(__fastcall*)(const void*, int);
+    const auto read = reinterpret_cast<ReadBoneMatrix>(g_exeBase + 0x005f48e0);
+    constexpr int pairs[][2] = {{107, 113}, {121, 127}, {128, 134}, {142, 148}, {149, 151}};
+    Log("[NativeClothPose] sample=%u model=%p", sample, model);
+    for (const auto& pair : pairs) {
+        const auto* root = read(model, pair[0]);
+        const auto* tip = read(model, pair[1]);
+        Log("[NativeClothPose] bones=%d..%d delta=(%.2f,%.2f,%.2f) scale=(%.2f,%.2f,%.2f)",
+            pair[0], pair[1], tip[12] - root[12], tip[13] - root[13], tip[14] - root[14],
+            std::hypot(tip[0], tip[1], tip[2]), std::hypot(tip[4], tip[5], tip[6]),
+            std::hypot(tip[8], tip[9], tip[10]));
+    }
+}
+
+static void InstallNativeClothPoseTrace() {
+    constexpr uint32_t tableRva = 0x00a976d8;
+    constexpr size_t poseSlot = 12;
+    const auto* table = reinterpret_cast<const uintptr_t*>(g_exeBase + tableRva);
+    if (table[poseSlot] == g_exeBase + 0x0042e5a0) {
+        PatchVtableSlot(tableRva, poseSlot, reinterpret_cast<void*>(&Hook_CharaPoseUpdate),
+                        reinterpret_cast<void**>(&g_origCharaPoseUpdate), "Logy native cloth pose trace");
+    }
+}
+
 using PFN_WeaponCtrlInit = void(*)(void* wc);
 static PFN_WeaponCtrlInit g_origWeaponCtrlInit = nullptr;
 static void Hook_WeaponCtrlInit(void* wc) {
@@ -4046,6 +4369,16 @@ static void Hook_WeaponCtrlInit(void* wc) {
     if (charaId == 9 || charaId == 1) {
         Log("[WeaponTrace] WeaponCtrlInit wc=%p charaId=%u baseTagId=%u nWeps=%zu node0=%d wepNo=%u vis=0x%02x",
             wc, charaId, baseTagId, nWeps, node0, wepNo, vis);
+    }
+    if (model && (charaId == 9 || baseTagId == 24 || charaId == 1)) {
+        const auto* const* parts = *reinterpret_cast<const uint8_t* const* const*>(model + 0x30);
+        const auto* const* end = *reinterpret_cast<const uint8_t* const* const*>(model + 0x38);
+        const auto* modelPart = parts && end != parts ? *parts : nullptr;
+        Log("[NativeCloth] chara=%u baseTag=%u model=%p resource=%p instance=%p attachment=%p",
+            charaId, baseTagId, model,
+            *reinterpret_cast<void* const*>(model + 0x558),
+            *reinterpret_cast<void* const*>(model + 0x550),
+            modelPart ? *reinterpret_cast<void* const*>(modelPart + 0x58) : nullptr);
     }
     if (charaId == 9 && node0 > 0 && model) {
         using PFN_WepUpd = void(*)(void*);
@@ -4125,7 +4458,9 @@ static void InstallSlot10Patches() {
     g_logyInitInfo.equip[1]      = 687; // Traveler's Coat
     for (int i = 2; i < 9; ++i) g_logyInitInfo.equip[i] = -1;
     g_logyInitInfo.pad5c         = 0;
-    g_logyInitInfo.growthPtr     = g_exeBase + 0x00e74190 + 4 * 0x190;
+    // The battle actor expects Julio's sentinel-terminated setup records here.
+    const auto* nativePartyInfo = reinterpret_cast<const PartyInitInfo*>(g_exeBase + 0x00e71c40);
+    g_logyInitInfo.growthPtr     = nativePartyInfo[4].growthPtr;
 
     // 1. Verified cmp reg, 8 -> cmp reg, 9 byte patches
     const uint8_t cmpEax8[] = { 0x83, 0xF8, 0x08 }, cmpEax9[] = { 0x83, 0xF8, 0x09 };
@@ -4141,8 +4476,12 @@ static void InstallSlot10Patches() {
     PatchBytesVerified(0x002d5155, cmpEax8,    cmpEax9,    3, "PartyMember::GetCharaId");
     PatchBytesVerified(0x002d5165, cmpEcx8,    cmpEcx9,    3, "CharaIdToPartyId");
     PatchBytesVerified(0x002d53db, cmpEcx8,    cmpEcx9,    3, "PartyMember::SkillList_2d53db");
-    // NOTE: 0x002d5416, 0x002d581d, 0x002d5b40, 0x002d615b intentionally left at `<= 8` so they pass -1
-    // to GrowManager (0x3f9850 / 0x3f9830), whose growNodesByParty[] array only has 9 entries (0..8).
+    // These callers delegate to growth hooks that handle Logy separately.
+    PatchBytesVerified(0x002d3092, cmpEcx8, cmpEcx9, 3, "PartyMember::AddExp growth overflow");
+    PatchBytesVerified(0x002d5416, cmpEcx8, cmpEcx9, 3, "PartyMember::SkillList growth lookup");
+    PatchBytesVerified(0x002d581d, cmpEcx8, cmpEcx9, 3, "PartyMember::Skill growth lookup 2d581d");
+    PatchBytesVerified(0x002d5b40, cmpEcx8, cmpEcx9, 3, "PartyMember::Skill growth lookup 2d5b40");
+    PatchBytesVerified(0x002d615b, cmpEcx8, cmpEcx9, 3, "PartyMember::LevelUp Growth Points");
     PatchBytesVerified(0x002d5436, cmpEcx8,    cmpEcx9,    3, "PartyMember::SkillList_2d5436");
     PatchBytesVerified(0x002d552f, cmpEcx8,    cmpEcx9,    3, "PartyMember::Skill_2d552f");
     PatchBytesVerified(0x002d556f, cmpEcx8,    cmpEcx9,    3, "PartyMember::Skill_2d556f");
@@ -4186,6 +4525,22 @@ static void InstallSlot10Patches() {
     WriteAbsJmp(0x003f9980, reinterpret_cast<void*>(&Hook_GetGrowExp),     "GrowMgr::GetGrowExp");
     WriteAbsJmp(0x003f9990, reinterpret_cast<void*>(&Hook_GetGrowNodeVec), "GrowMgr::GetGrowNodeVec");
     WriteAbsJmp(0x003f99d0, reinterpret_cast<void*>(&Hook_GetGrowPtsPtr),  "GrowMgr::GetGrowPtsPtr");
+    InstallLogyGrowStorage();
+    if (!g_logyGrowthEnabled) {
+        Log("[Slot10] Logy's growth menu is read-only (LogyGrowth=0)");
+    }
+    constexpr uint8_t pendingExpSignature[] = {0x8b, 0x05, 0xc2, 0xdd, 0xdc, 0x00, 0xc3};
+    constexpr uint8_t bonusSignature[] = {
+        0x48, 0x63, 0xc1, 0x48, 0x8d, 0x0d, 0x46, 0xfd, 0x15, 0x01, 0x8b, 0x04, 0x81, 0xc3
+    };
+    if (memcmp(reinterpret_cast<const void*>(g_exeBase + 0x003cef00),
+               pendingExpSignature, sizeof(pendingExpSignature)) == 0) {
+        WriteAbsJmp(0x003cef00, reinterpret_cast<void*>(&Hook_GetPendingAlchemyExp), "Pending alchemy EXP recovery");
+    }
+    if (memcmp(reinterpret_cast<const void*>(g_exeBase + 0x0003cf80),
+               bonusSignature, sizeof(bonusSignature)) == 0) {
+        WriteAbsJmp(0x0003cf80, reinterpret_cast<void*>(&Hook_GetGameBonus), "EXP bonus recovery");
+    }
 
     // 1b. Redirect GetPartyMemberById & PartyRoster accessors to isolated g_logyMember for partyId==9
     //     (so we NEVER write past g_partyMembers[8] into 0x1412203a0 World Map state!)
@@ -4597,6 +4952,9 @@ static void InstallSlot10Patches() {
         InstallFlameuBattleProbe();
     }
 
+    InstallMixResultTrace();
+    InstallBattleExpTrace();
+    InstallNativeClothPoseTrace();
     CreateThread(nullptr, 0, Slot10MonitorThread, nullptr, 0, nullptr);
     Log("[Slot10] All 10th Party Member patches installed! Press F9 (or AutoRecruit=%d) in-game.",
         g_autoRecruit ? 1 : 0);
